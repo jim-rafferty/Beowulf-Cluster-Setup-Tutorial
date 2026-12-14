@@ -308,6 +308,24 @@ sudo firewall-cmd --zone=FedoraServer --permanent --set-target=ACCEPT
 sudo firewall-cmd --reload
 ```
 
+### 9. Upgrades
+
+If you upgrade the OS on your cluster machines, you might need to re-enable nfs mounts on the node machines. Check with 
+
+```
+getsebool use_nfs_home_dirs
+```
+If the result is something like 
+```
+use_nfs_home_dirs --> off
+```
+Then 
+```
+sudo setsebool -P use_nfs_home_dirs 1
+```
+Will fix it (the `-P` switch makes the change persist across reboots)
+
+
 ## 6. Running a Sample Program
 
 ### 1. Simple MPI Program in C
